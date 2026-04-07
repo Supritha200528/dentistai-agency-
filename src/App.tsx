@@ -6,6 +6,7 @@ import LandingPage from './pages/LandingPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import AuthModal from './components/AuthModal';
 import AIWidget from './components/AIWidget';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 const AppContent = () => {
   const [isAuthModalOpen, setIsAuthModalOpen] = React.useState(false);
@@ -21,7 +22,7 @@ const AppContent = () => {
   };
 
   return (
-    <>
+    <ErrorBoundary>
       <Routes>
         <Route
           path="/"
@@ -43,7 +44,7 @@ const AppContent = () => {
         onClose={() => setIsAuthModalOpen(false)}
       />
       <AIWidget />
-    </>
+    </ErrorBoundary>
   );
 };
 
