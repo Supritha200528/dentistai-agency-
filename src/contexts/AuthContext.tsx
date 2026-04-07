@@ -16,11 +16,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = React.useState<User | null>(null);
   const [loading, setLoading] = React.useState(true);
 
+  console.log('AuthProvider: Initializing...');
+
   React.useEffect(() => {
+    console.log('AuthProvider: Setting up auth state listener...');
     // Check for existing session on mount
     const checkSession = async () => {
       try {
+        console.log('AuthProvider: Checking existing session...');
         const { data: { user } } = await supabase.auth.getUser();
+        console.log('AuthProvider: Session check complete, user:', user);
         if (user) {
           setUser({
             id: user.id,
