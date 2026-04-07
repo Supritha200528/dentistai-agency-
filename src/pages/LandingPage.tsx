@@ -31,7 +31,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onAuthClick }) => {
         <ValueProposition />
         <Questionnaire />
         <Testimonials />
-        <CTA />
+        <CTA onAuthClick={onAuthClick} />
       </main>
       <Footer />
     </div>
@@ -159,7 +159,10 @@ const Hero = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button className="w-full sm:w-auto bg-black text-white px-8 py-4 rounded-full font-medium text-lg flex items-center justify-center gap-2 hover:bg-gray-800 transition-all active:scale-95 group">
+            <button
+              onClick={onAuthClick}
+              className="w-full sm:w-auto bg-black text-white px-8 py-4 rounded-full font-medium text-lg flex items-center justify-center gap-2 hover:bg-gray-800 transition-all active:scale-95 group"
+            >
               Book Your AI Audit
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>
@@ -427,7 +430,7 @@ const Questionnaire = () => {
                 Based on your data, you are missing out on approximately <span className="font-bold text-black">${(result * 12).toLocaleString()}</span> per year by not utilizing automated AI growth systems.
               </p>
               <button
-                onClick={() => document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={onAuthClick}
                 className="bg-black text-white px-10 py-5 rounded-full font-bold text-xl hover:bg-gray-800 transition-all active:scale-95 shadow-xl shadow-gray-200"
               >
                 Stop The Bleeding Now
@@ -510,7 +513,7 @@ const Testimonials = () => {
   );
 };
 
-const CTA = () => {
+const CTA = ({ onAuthClick }: { onAuthClick: () => void }) => {
   return (
     <section id="cta" className="py-24 relative overflow-hidden">
       <div className="absolute inset-0 bg-black z-0" />
@@ -529,7 +532,10 @@ const CTA = () => {
             Join the 500+ clinics already using our AI systems to dominate their local markets.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button className="w-full sm:w-auto bg-white text-black px-10 py-5 rounded-full font-bold text-xl hover:bg-gray-100 transition-all active:scale-95">
+            <button
+              onClick={onAuthClick}
+              className="w-full sm:w-auto bg-white text-black px-10 py-5 rounded-full font-bold text-xl hover:bg-gray-100 transition-all active:scale-95"
+            >
               Book Your Free AI Audit
             </button>
             <button className="w-full sm:w-auto text-white border border-white/20 px-10 py-5 rounded-full font-bold text-xl hover:bg-white/10 transition-all active:scale-95">
