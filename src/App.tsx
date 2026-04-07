@@ -5,6 +5,7 @@ import Dashboard from './pages/Dashboard';
 import LandingPage from './pages/LandingPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import AuthModal from './components/AuthModal';
+import AIWidget from './components/AIWidget';
 
 const AppContent = () => {
   const [isAuthModalOpen, setIsAuthModalOpen] = React.useState(false);
@@ -41,6 +42,7 @@ const AppContent = () => {
         isOpen={isAuthModalOpen}
         onClose={() => setIsAuthModalOpen(false)}
       />
+      <AIWidget />
     </>
   );
 };
