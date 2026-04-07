@@ -27,7 +27,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onAuthClick }) => {
     <div className="min-h-screen selection:bg-black selection:text-white">
       <Navbar onAuthClick={onAuthClick} user={user} />
       <main>
-        <Hero />
+        <Hero onAuthClick={onAuthClick} />
         <ValueProposition />
         <Questionnaire />
         <Testimonials />
@@ -132,7 +132,7 @@ const Navbar = ({ onAuthClick, user }: { onAuthClick: () => void; user: any }) =
   );
 };
 
-const Hero = () => {
+const Hero = ({ onAuthClick }: { onAuthClick: () => void }) => {
   return (
     <section className="relative pt-32 pb-20 overflow-hidden dotted-grid min-h-[90vh] flex items-center">
       {/* Subtle Background Animation */}
